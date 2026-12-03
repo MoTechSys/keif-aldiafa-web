@@ -47,16 +47,14 @@ const nextConfig = {
     scrollRestoration: true,
   },
 
+  // D185: لا محسّن Vercel (حصة 5,000/شهر نفدت → 402). الصور جاهزة وقت البناء
+  // (scripts/images/build-variants.mjs) وloader مخصّص يوجّه إليها. العروض هنا =
+  // العروض المولَّدة — أي تغيير فيها يولّد نسخاً جديدة تلقائياً في البناء التالي.
   images: {
-    localPatterns: [
-      {
-        pathname: "/images/**",
-      },
-    ],
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60 * 60 * 24 * 60, // 60 days
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    deviceSizes: [640, 1080, 1200],
+    imageSizes: [384],
   },
 
   async headers() {

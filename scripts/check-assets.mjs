@@ -56,7 +56,7 @@ function walk(dir, out = []) {
 // أصول اجتماعية (OG) — خارج ميزانية الصفحات، JPEG فيها مقصود.
 const isSocialAsset = (f) => {
   const rel = relative(ROOT, f).replace(/\\/g, "/");
-  return rel.startsWith("public/og/") || /^public\/og-[^/]+\.(jpe?g|webp|png)$/.test(rel);
+  return rel.startsWith("public/og/") || rel.startsWith("public/images/_v/") || /^public\/og-[^/]+\.(jpe?g|webp|png)$/.test(rel);
 };
 
 const publicFiles = walk(PUBLIC);
@@ -163,7 +163,7 @@ if (existsSync(APP_DIR) && existsSync(DATA_TS)) {
     const page = relative(APP_DIR, file).replace(/\.html$/, "");
     for (const tag of html.match(/<img\b[^>]*>/g) || []) {
       const src = tag.match(/\b(?:src|srcSet)="([^"]*)"/i)?.[1] ?? "";
-      const fm = decodeURIComponent(src).match(/\/images\/catalog\/([^\s"&?]+\.webp)/);
+      const fm = decodeURIComponent(src).match(/\/images\/catalog\/([^\s"&?]+\.webp)/) || decodeURIComponent(src).match(/\/images\/_v\/([^\s"&?]+?)\.\d+\.webp/)?.map((x, i) => (i === 1 ? `${x}.webp` : x)); // D185: النسخ الجاهزة
       if (!fm) continue;
       checked++;
       const expected = altByFile.get(fm[1]);

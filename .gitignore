@@ -8,3 +8,6 @@ tsconfig.tsbuildinfo
 # public/images/
 reports/shots/
 .env*
+
+# D185: نسخ الصور الجاهزة — تُولَّد وقت البناء (scripts/images/build-variants.mjs)
+public/images/_v/

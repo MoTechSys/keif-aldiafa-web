@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/images/build-variants.mjs",
+    "predev": "node scripts/images/build-variants.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -10,7 +12,8 @@
     "guard:seo": "node scripts/seo-guard.mjs",
     "guard:similarity": "node scripts/similarity-check.mjs",
     "guard:assets": "node scripts/check-assets.mjs",
-    "guard": "npm run guard:seo && npm run guard:similarity && npm run guard:assets"
+    "guard": "npm run guard:seo && npm run guard:similarity && npm run guard:assets && npm run guard:images",
+    "guard:images": "node scripts/check-images.mjs"
   },
   "dependencies": {
     "next": "^14.2.15",
@@ -27,6 +30,7 @@
     "eslint-config-next": "14.2.15",
     "lighthouse": "^13.4.0",
     "postcss": "^8.4.38",
+    "sharp": "^0.33.5",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.5.0"
   }
